@@ -17,6 +17,15 @@
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/estilo.css">
+<script>
+/* Letreiro: espera a letra carregar (no máximo 1,2 s) e acende */
+(function (h) {
+  h.classList.add("js");
+  var acender = function () { h.classList.add("acender"); };
+  setTimeout(acender, 1200);
+  if (document.fonts) document.fonts.load("190px Marcellus").then(acender, acender);
+})(document.documentElement);
+</script>
 </head>
 <body>
 <svg width="0" height="0" class="simbolos" aria-hidden="true">
@@ -55,7 +64,10 @@
     <div class="largura topo-grade">
       <h1 class="letreiro">
         <span class="so-leitor">Studio Gleici Oliveira</span>
-        <svg viewBox="0 0 700 400" aria-hidden="true">
+        <svg class="letreiro-luz" viewBox="0 0 700 400" aria-hidden="true">
+          <g font-size="190"><text x="0" y="146">Gleici</text><text x="0" y="302">Oliveira</text></g>
+        </svg>
+        <svg class="letreiro-ouro" viewBox="0 0 700 400" aria-hidden="true">
           <defs>
             <linearGradient id="ouro" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="440" y2="280" spreadMethod="repeat">
               <stop offset="0" stop-color="#d9a441"/><stop offset=".16" stop-color="#f6d98c"/>
@@ -65,9 +77,9 @@
               <stop offset="1" stop-color="#d9a441"/>
             </linearGradient>
           </defs>
-          <g fill="url(#ouro)" stroke="url(#ouro)" stroke-width="2.4" stroke-linejoin="miter">
-            <text x="0" y="146" font-size="190">Gleici</text>
-            <text x="0" y="302" font-size="190">Oliveira</text>
+          <g fill="url(#ouro)" stroke="url(#ouro)" stroke-width="2.4" font-size="190">
+            <text class="letra" style="--i:0" x="0" y="146">G</text><text class="letra" style="--i:1" x="141" y="146">l</text><text class="letra" style="--i:2" x="186.8" y="146">e</text><text class="letra" style="--i:3" x="289.8" y="146">i</text><text class="letra" style="--i:4" x="335.6" y="146">c</text><text class="letra" style="--i:5" x="431.5" y="146">i</text>
+            <text class="letra" style="--i:6" x="0" y="302">O</text><text class="letra" style="--i:7" x="153.1" y="302">l</text><text class="letra" style="--i:8" x="199" y="302">i</text><text class="letra" style="--i:9" x="244.8" y="302">v</text><text class="letra" style="--i:10" x="335.3" y="302">e</text><text class="letra" style="--i:11" x="438.2" y="302">i</text><text class="letra" style="--i:12" x="484" y="302">r</text><text class="letra" style="--i:13" x="554.7" y="302">a</text>
           </g>
           <text class="letreiro-studio" x="262" y="374" font-size="62" fill="url(#ouro)">Studio</text>
         </svg>

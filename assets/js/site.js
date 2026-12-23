@@ -47,10 +47,10 @@
   if (!semMovimento.matches) {
     let entrada = -520, pedido = 0;
     const pintar = () => { pedido = 0; ouro.setAttribute("gradientTransform", `translate(${(entrada + Math.min(scrollY, 900) * 0.45).toFixed(1)} 0)`); };
-    const inicio = performance.now();
+    const inicio = performance.now() + 1100; /* o brilho passa enquanto o ouro preenche */
     const passo = (agora) => {
-      const t = Math.min(Math.max(agora - inicio, 0) / 1600, 1);
-      entrada = -520 * Math.pow(1 - t, 4);
+      const t = Math.min(Math.max(agora - inicio, 0) / 2200, 1);
+      entrada = -520 * Math.pow(1 - t, 3);
       pintar();
       if (t < 1) requestAnimationFrame(passo);
     };
@@ -219,4 +219,40 @@
   trilho.addEventListener("scroll", setas, { passive: true });
   addEventListener("resize", setas);
   setas();
+
+  /* Scroll Reveal: cada item aparece uma vez, quando entra na tela.
+     A barra de "Pedir horário" fica de fora para estar sempre à mão. */
+  if (!semMovimento.matches) {
+    const itens = $$([
+      ".secao-topo > *", "#abas", "#painel-cabelos .painel-lado", "#painel-cabelos .precos li", ".grupo",
+      ".trilho li", ".avatar", ".sobre-grade > div > *", ".motivos-grade > h2", ".motivos > div",
+      ".duvidas-grade > h2", ".duvidas details", ".chegar-texto > *", ".mapa"
+    ].join(","));
+    const mostrar = (el, ordem) => {
+      vigia.unobserve(el);
+      el.style.setProperty("--ordem", ordem);
+      el.classList.add("visto");
+      setTimeout(() => { el.classList.remove("revelar", "foto", "visto"); el.style.removeProperty("--ordem"); }, 950 + ordem * 80);
+    };
+    const vigia = new IntersectionObserver((lista) => {
+      let ordem = 0;
+      lista.forEach((e) => {
+        if (e.isIntersecting) mostrar(e.target, Math.min(ordem++, 5));
+      });
+      /* quem foi pulado por um link do menu aparece também */
+      $$(".revelar:not(.visto):not(.foto)").forEach((el) => { if (el.getBoundingClientRect().bottom < 0) mostrar(el, 0); });
+    }, { rootMargin: "0px 0px -9% 0px" });
+    itens.forEach((el) => {
+      el.classList.add("revelar");
+      if (el.closest(".trilho")) el.classList.add("foto");
+      else vigia.observe(el);
+    });
+    /* as fotos entram juntas, em sequência, inclusive as que estão fora do lado da tela */
+    const vigiaFotos = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting && e.boundingClientRect.bottom >= 0) return;
+      vigiaFotos.disconnect();
+      $$("li", trilho).forEach((el, i) => mostrar(el, i));
+    }, { rootMargin: "0px 0px -15% 0px" });
+    vigiaFotos.observe(trilho);
+  }
 })();
