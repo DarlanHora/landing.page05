@@ -43,8 +43,11 @@ h2{font-size:clamp(2.1rem,1.6rem + 2.2vw,3.25rem);letter-spacing:-.01em}
 @media (hover:hover){.botao-ouro:hover{background:var(--ouro-claro)}.botao-grafite:hover{background:#3b3e46}.botao-linha:hover{background:var(--tinta);color:var(--claro)}}
 
 /* Cabeçalho */
-.cabecalho{position:fixed;inset:0 0 auto;z-index:40;color:#f4eee2;transition:background-color .25s}
-.cabecalho.com-nome,.cabecalho:has(.menu.aberto){background:var(--grafite)}
+.cabecalho{position:fixed;inset:0 0 auto;z-index:40;color:#f4eee2;border-bottom:1px solid transparent;transition:transform .3s var(--saida),background-color .25s,border-color .25s,box-shadow .25s}
+/* Transparente no início; some ao descer; volta em grafite ao subir */
+.cabecalho.rolou,.cabecalho:has(.menu.aberto){background:var(--grafite)}
+.cabecalho.rolou{border-color:#b98a35;box-shadow:0 8px 20px -10px rgb(0 0 0/.55)}
+.cabecalho.escondido{transform:translateY(calc(-100% - 24px))}
 .cabecalho-linha{display:flex;align-items:center;justify-content:space-between;height:64px}
 .marca{font:400 1.35rem/1 var(--titulo);color:var(--ouro);text-decoration:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;padding-block:12px}
 .marca span,.rodape-marca span{font:500 .58em/1 var(--texto);margin-left:.15em}

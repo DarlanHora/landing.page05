@@ -38,6 +38,33 @@
     if (e.key === "Escape" && menu.classList.contains("aberto")) { abrirMenu(false); botaoMenu.focus(); }
   });
 
+  /* Cabeçalho: some ao descer e volta ao subir um pouco */
+  const cabecalho = $(".cabecalho");
+  let yAntes = Math.max(scrollY, 0), subida = 0;
+  const mostrarCabecalho = () => {
+    cabecalho.classList.remove("escondido");
+    cabecalho.classList.toggle("rolou", scrollY > 8);
+  };
+  addEventListener("scroll", () => {
+    const fim = document.documentElement.scrollHeight - innerHeight;
+    const y = Math.min(Math.max(scrollY, 0), fim); /* ignora o "elástico" do iPhone */
+    const passo = y - yAntes;
+    yAntes = y;
+    if (y <= 8) { subida = 0; mostrarCabecalho(); return; }
+    if (passo > 0) {
+      subida = 0;
+      const emUso = menu.classList.contains("aberto") || cabecalho.querySelector(":focus-visible");
+      if (y > 24 && !emUso) cabecalho.classList.add("escondido");
+      else if (emUso) mostrarCabecalho();
+    } else if (passo < 0) {
+      subida -= passo;
+      if (subida > 12) mostrarCabecalho();
+    }
+  }, { passive: true });
+  /* quem navega pelo teclado vê o cabeçalho ao chegar nele */
+  cabecalho.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) mostrarCabecalho(); });
+  if (scrollY > 8) mostrarCabecalho();
+
   /* Nome no cabeçalho aparece quando o letreiro sai da tela */
   new IntersectionObserver(([e]) => $(".cabecalho").classList.toggle("com-nome", !e.isIntersecting), { rootMargin: "-64px 0px 0px" })
     .observe($(".letreiro"));
